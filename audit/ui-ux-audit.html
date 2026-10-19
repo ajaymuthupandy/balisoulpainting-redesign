@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI/UX Audit — Bali Soul Painting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#fff;--tone:#f2f2f2;--ink:#212121;--soft:#5b5b5b;--line:#e3e3e3;--accent:#1e6c93;
+--crit:#b3261e;--crit-bg:#fdecea;--high:#b35c00;--high-bg:#fff2e0;--med:#7a6400;--med-bg:#fbf6d9;--low:#3d6b3d;--low-bg:#eaf4ea;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#161616;--tone:#202020;--ink:#ececec;--soft:#a8a8a8;--line:#333;--accent:#6bbbe0;
+--crit:#ff8a80;--crit-bg:#3a1b19;--high:#ffb366;--high-bg:#3a2810;--med:#e6d36b;--med-bg:#33300f;--low:#9ed49e;--low-bg:#1c2e1c;}}
+:root[data-theme="dark"]{--ground:#161616;--tone:#202020;--ink:#ececec;--soft:#a8a8a8;--line:#333;--accent:#6bbbe0;
+--crit:#ff8a80;--crit-bg:#3a1b19;--high:#ffb366;--high-bg:#3a2810;--med:#e6d36b;--med-bg:#33300f;--low:#9ed49e;--low-bg:#1c2e1c;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 Lato,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+h1{font-weight:300;font-size:clamp(32px,5vw,56px);line-height:1.05;text-transform:uppercase;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-weight:300;font-size:clamp(24px,3vw,34px);text-transform:uppercase;margin:56px 0 8px}
+.meta{color:var(--soft);font-size:15px;margin:0}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:28px}
+.summary div{padding:16px;border-radius:8px;background:var(--tone)}
+.summary b{display:block;font-size:34px;font-weight:300;line-height:1}
+.summary span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.s-crit b,.s-crit span{color:var(--crit)}.s-high b,.s-high span{color:var(--high)}.s-med b,.s-med span{color:var(--med)}.s-low b,.s-low span{color:var(--low)}
+.top{margin-top:28px;padding:20px 22px;border-left:3px solid var(--accent);background:var(--tone);border-radius:0 8px 8px 0}
+.top p{margin:0 0 8px}.top ol{margin:0;padding-left:20px}.top li{margin:4px 0}
+nav.filters{position:sticky;top:0;z-index:5;background:var(--ground);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+nav.filters button{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--ground);color:var(--ink);cursor:pointer}
+nav.filters button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.issue{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.issue h3{margin:6px 0 10px;font-size:20px;font-weight:700;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sev{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px}
+.sev.crit{color:var(--crit);background:var(--crit-bg)}.sev.high{color:var(--high);background:var(--high-bg)}.sev.med{color:var(--med);background:var(--med-bg)}.sev.low{color:var(--low);background:var(--low-bg)}
+.tag{font-size:13px;color:var(--soft);padding:2px 8px;border:1px solid var(--line);border-radius:4px}
+.num{font-size:13px;color:var(--soft);font-weight:700;margin-right:4px}
+dl{margin:0;display:grid;grid-template-columns:90px 1fr;gap:6px 14px;font-size:16px}
+dt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+dd{margin:0}
+.shot a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot small{display:block;margin-top:6px;color:var(--soft);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font-size:14px;background:var(--tone);padding:1px 5px;border-radius:3px}
+footer{padding:48px 0 64px;color:var(--soft);font-size:14px}
+@media (max-width:760px){.issue{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}dl{grid-template-columns:1fr}dt{padding-top:6px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>UI / UX Audit</h1>
+  <p class="meta">Bali Soul Painting, single-page site · audited 19 October 2026 with agent-browser (Chrome) at 1440×900 desktop, 834×1112 tablet and 390×844 phone · local build at localhost:3000</p>
+  <div class="summary">
+    <div class="s-crit"><b>1</b><span>Critical</span></div>
+    <div class="s-high"><b>5</b><span>High</span></div>
+    <div class="s-med"><b>14</b><span>Medium</span></div>
+    <div class="s-low"><b>10</b><span>Low</span></div>
+  </div>
+  <div class="top">
+    <p><strong>Fix these first</strong></p>
+    <ol>
+      <li><strong>The phone layout is broken:</strong> the page is 476px wide on a 390px screen, so the hero facts, colour bar and collage get cut off (#1).</li>
+      <li><strong>The same photos repeat:</strong> five images appear twice or more, which makes the page feel smaller than it is (#7).</li>
+      <li><strong>Canvas crops show grey tray edges:</strong> the hexagon and circle cut-outs show the grey surface around each canvas in the hero, gallery and footer (#8).</li>
+      <li><strong>Tablet uses the phone layout:</strong> on iPad-width screens, 40% of the width sits empty beside narrow text columns (#11).</li>
+      <li><strong>Tap targets are too small:</strong> colour swatches, text links and footer links are under 44px tall (#3).</li>
+    </ol>
+  </div>
+</header>
+
+<nav class="filters wrap" aria-label="Filter findings">
+  <button type="button" data-f="all" aria-pressed="true">All 30</button>
+  <button type="button" data-f="crit" aria-pressed="false">Critical</button>
+  <button type="button" data-f="high" aria-pressed="false">High</button>
+  <button type="button" data-f="med" aria-pressed="false">Medium</button>
+  <button type="button" data-f="low" aria-pressed="false">Low</button>
+</nav>
+
+<main class="wrap" id="list">
+
+<!-- CRITICAL -->
+<article class="issue" data-sev="crit">
+  <div>
+    <div class="tags"><span class="num">#1</span><span class="sev crit">Critical</span><span class="tag">Hero</span><span class="tag">Phone</span><span class="tag">Alignment</span></div>
+    <h3>The page scrolls sideways on phones and the hero content is cut off</h3>
+    <dl>
+      <dt>Found</dt><dd>At 390px the document measures <code>scrollWidth 476px</code>. The <code>.hero__facts</code> row (Duration / Where / Price) uses <code>white-space: nowrap</code>, which forces the column to 476px. "770K IDR" is clipped to "770K ID". The black colour bar is cut mid-sentence, and the right column of the collage runs off the screen.</dd>
+      <dt>Impact</dt><dd>This is the first screen most mobile visitors see. Sideways wobble and clipped price text look broken and cost trust.</dd>
+      <dt>Fix</dt><dd>Let the facts wrap. Either stack them 1 × 3 or use <code>grid-template-columns: repeat(3, minmax(0, 1fr))</code> without <code>nowrap</code>. Let the colour-bar text wrap. Then check that <code>scrollWidth === clientWidth</code> at 360 / 390 / 414px.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/mob-1-hero.jpg"><img src="shots/mob-1-hero.jpg" alt="Phone hero with the facts row and collage cut off at the right edge" loading="lazy"></a><small>Phone 390px: "770K ID…" and the cut-off collage</small></div>
+</article>
+
+<!-- HIGH -->
+<article class="issue" data-sev="high">
+  <div>
+    <div class="tags"><span class="num">#2</span><span class="sev high">High</span><span class="tag">Performance</span><span class="tag">Deploy</span></div>
+    <h3>Oversized images: 14 MB in /public, including 18 files nothing uses</h3>
+    <dl>
+      <dt>Found</dt><dd>Canvas photos were 700–775 KB each at 1350×1800. The 96px round logo was a 487 KB PNG and the favicon was 137 KB. 18 images (2.6 MB) were not referenced anywhere in the code.</dd>
+      <dt>Impact</dt><dd>Slower first load on Bali mobile data, a larger Vercel upload, and more source images for the image optimiser to process.</dd>
+      <dt>Status</dt><dd><strong>Fixed in this pass.</strong> See "Optimisation applied" below: 14 MB → 5.5 MB.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-6-gallery.jpg"><img src="shots/desk-6-gallery.jpg" alt="Gallery honeycomb" loading="lazy"></a><small>The gallery alone loads 30 images</small></div>
+</article>
+
+<article class="issue" data-sev="high">
+  <div>
+    <div class="tags"><span class="num">#3</span><span class="sev high">High</span><span class="tag">Pour your soul</span><span class="tag">Footer</span><span class="tag">Phone</span><span class="tag">Accessibility</span></div>
+    <h3>Tap targets are below 44px across the site</h3>
+    <dl>
+      <dt>Found</dt><dd>All 27 colour swatches are 32×32. "See the journey" and "Pour again" are 23px tall. The canvas buttons and header "Book via WhatsApp" are 40px. All 12 footer links are 26px tall.</dd>
+      <dt>Impact</dt><dd>On a phone it's easy to tap the wrong colour or the wrong footer link, especially in the swatch grid.</dd>
+      <dt>Fix</dt><dd>Keep the visible dot at 32px but give the label a 44×44 hit area with padding and a negative margin. Add vertical padding to text links and footer links so each row is at least 44px.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/mob-5-pour-section.jpg"><img src="shots/mob-5-pour-section.jpg" alt="Phone pour section with swatch rows" loading="lazy"></a><small>Phone: 32px swatches packed 9 to a row</small></div>
+</article>
+
+<article class="issue" data-sev="high">
+  <div>
+    <div class="tags"><span class="num">#4</span><span class="sev high">High</span><span class="tag">SEO</span><span class="tag">Deploy</span></div>
+    <h3>No <code>metadataBase</code> or canonical, so shared links get a localhost preview image</h3>
+    <dl>
+      <dt>Found</dt><dd>The build warns: <em>metadataBase is not set … using http://localhost:3000</em>. The OpenGraph image therefore resolves to localhost, and the page has no <code>&lt;link rel="canonical"&gt;</code>.</dd>
+      <dt>Impact</dt><dd>When someone shares the site on WhatsApp, Instagram or Facebook, the preview image won't load. For a business that books through WhatsApp, that matters.</dd>
+      <dt>Fix</dt><dd>In <code>app/layout.tsx</code>, add <code>metadataBase: new URL("https://your-domain")</code> and <code>alternates: { canonical: "/" }</code> once the Vercel domain is known.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-1-hero.jpg"><img src="shots/desk-1-hero.jpg" alt="Desktop hero" loading="lazy"></a><small>The image a shared link would preview</small></div>
+</article>
+
+<article class="issue" data-sev="high">
+  <div>
+    <div class="tags"><span class="num">#5</span><span class="sev high">High</span><span class="tag">Hero</span><span class="tag">Content</span></div>
+    <h3>The H1 "Unique Experience" doesn't say what the business is</h3>
+    <dl>
+      <dt>Found</dt><dd>The largest text on the page is two generic words. What the product actually is (meditation, pour painting, a reading in Ubud) only appears in the smaller lead paragraph. Screen readers also announce the H1 as "UniqueExperience" because the two spans have no space between them.</dd>
+      <dt>Impact</dt><dd>Visitors arriving from Google Maps or Instagram should understand the offer in about 2 seconds. Search engines also weight the H1.</dd>
+      <dt>Fix</dt><dd>Keep the display style but make the words specific, e.g. "Meditate. Pour. Discover." or "Soul painting in Ubud". Add a space or <code>aria-label</code> between the line spans.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-1-hero.jpg"><img src="shots/desk-1-hero.jpg" alt="Desktop hero headline" loading="lazy"></a><small>Desktop hero</small></div>
+</article>
+
+<article class="issue" data-sev="high">
+  <div>
+    <div class="tags"><span class="num">#6</span><span class="sev high">High</span><span class="tag">Hero</span><span class="tag">Performance</span></div>
+    <h3>The largest hero image is lazy-loaded</h3>
+    <dl>
+      <dt>Found</dt><dd>The browser console warns that <code>guest-heart.webp</code> (desktop) and <code>studio-hex-wall.webp</code> are the Largest Contentful Paint but lack <code>loading="eager"</code>.</dd>
+      <dt>Impact</dt><dd>The first big picture appears later than it should, which hurts the first impression and Core Web Vitals.</dd>
+      <dt>Fix</dt><dd>Use <code>preload</code> / <code>loading="eager"</code> on the hero tall image only, and remove <code>priority</code> from the other two collage images so they don't compete.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-1-hero.jpg"><img src="shots/desk-1-hero.jpg" alt="Hero collage" loading="lazy"></a><small>Hero collage (LCP = tall portrait)</small></div>
+</article>
+
+<!-- MEDIUM -->
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#7</span><span class="sev med">Medium</span><span class="tag">Imagery</span><span class="tag">Whole page</span></div>
+    <h3>The same photos repeat across sections</h3>
+    <dl>
+      <dt>Found</dt><dd><code>hex-rainbow</code> appears 3× (hero, gallery, footer banner). <code>guest-heart</code> appears 2× (hero, gallery), and so do <code>street-sign</code> (price section, gallery), <code>art-circle</code> (gallery, footer) and <code>hex-magenta</code> (pour fallback, footer). The founders appear in About and again in Journey step 3.</dd>
+      <dt>Impact</dt><dd>Repeats make the studio look like it has less material than it does, and it has 19 unused guest photos.</dd>
+      <dt>Fix</dt><dd>Give each section its own images: e.g. <code>hex-yellow</code> / <code>hex-sunset</code> / <code>art-rect-red</code> for the footer banner and <code>studio-group</code> for the price column. The archived unused photos in <code>assets-archive/unused/</code> can be brought back for this.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-8-footer.jpg"><img src="shots/desk-8-footer.jpg" alt="Footer banner reusing the hero hexagon" loading="lazy"></a><small>The footer reuses the hero's rainbow hexagon</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#8</span><span class="sev med">Medium</span><span class="tag">Imagery</span><span class="tag">Hero · Gallery · Footer</span></div>
+    <h3>Hexagon and circle crops show the grey tray around each canvas</h3>
+    <dl>
+      <dt>Found</dt><dd>The canvas photos were taken on a grey surface, and the clip shape is a little larger than the canvas. The result is a grey wedge on 2–3 sides: the hero hexagon (bottom corners), 8 gallery tiles, and all three footer pieces (thick grey ring on the circle).</dd>
+      <dt>Impact</dt><dd>The cut-outs look like photos of objects instead of artworks, and the edges look unfinished.</dd>
+      <dt>Fix</dt><dd>Crop the source files tight to the canvas (or use <code>object-fit</code> + <code>scale(1.12)</code> per image) so the clip lands inside the paint. Better still, export these as transparent PNG/WebP cut-outs.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-8-footer.jpg"><img src="shots/desk-8-footer.jpg" alt="Footer canvases with grey edges" loading="lazy"></a><small>Grey rim around the circle and hexagons</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#9</span><span class="sev med">Medium</span><span class="tag">Hero</span><span class="tag">Alignment</span></div>
+    <h3>The first line of the hero title is indented 121px, out of line with everything below</h3>
+    <dl>
+      <dt>Found</dt><dd><code>.hero__title .line--1 { padding-left: 1.4em }</code> shifts "UNIQUE" right. Everything else in the column (lead, rating, buttons, facts) sits on one left edge.</dd>
+      <dt>Impact</dt><dd>It reads as an alignment mistake more than a deliberate stagger, because nothing else on the page uses that indent.</dd>
+      <dt>Fix</dt><dd>Either align both lines left, or commit to the stagger by repeating that offset elsewhere (e.g. section headings).</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-1-hero.jpg"><img src="shots/desk-1-hero.jpg" alt="Hero title indent" loading="lazy"></a><small>"UNIQUE" starts at x≈185, everything else at x=60</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#10</span><span class="sev med">Medium</span><span class="tag">Hero</span><span class="tag">Spacing</span><span class="tag">Congested</span></div>
+    <h3>The hero's left column is cramped at the bottom and empty below</h3>
+    <dl>
+      <dt>Found</dt><dd>The facts row and the black "Pick your colours" bar sit 4px apart. Together they form a heavy block that ends ~105px above the collage's bottom edge, leaving an empty pocket bottom-left. The collage also touches the header with no top gap, while the title has ~60px.</dd>
+      <dt>Impact</dt><dd>The bottom-left block feels cramped while space below it goes unused, and the two columns don't share a top or bottom line.</dd>
+      <dt>Fix</dt><dd>Add 16–24px between the facts and the colour bar, vertically centre (or bottom-align) the text column against the collage, and give the collage the same top offset as the title.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-1-hero.jpg"><img src="shots/desk-1-hero.jpg" alt="Hero spacing" loading="lazy"></a><small>Facts + bar stacked tight; empty space below</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#11</span><span class="sev med">Medium</span><span class="tag">Tablet</span><span class="tag">Layout</span></div>
+    <h3>Tablets (861px and narrower) get the phone layout, leaving ~40% of the width empty</h3>
+    <dl>
+      <dt>Found</dt><dd>At 834px (iPad portrait) the hero lead, the pour text and the About copy cap at ~420px and leave the right half blank. The Bali map tile goes full-width at ~770×400. The price card stretches to 768px, so "Duration" and "1–1.5 hrs" sit 600px apart.</dd>
+      <dt>Impact</dt><dd>Tablet visitors (common for travellers planning in a hotel) see a sparse, unbalanced page that's harder to read.</dd>
+      <dt>Fix</dt><dd>Add a real tablet breakpoint (≈700–1080px): two columns for the hero and pour sections, a max-width of ~520px for the price card, and the map tile at half width beside the photo.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/tab-7-info.jpg"><img src="shots/tab-7-info.jpg" alt="Tablet price card stretched full width" loading="lazy"></a><small>Tablet 834px: labels and values 600px apart</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#12</span><span class="sev med">Medium</span><span class="tag">Content</span><span class="tag">Congested</span></div>
+    <h3>Duration, location and price are repeated three times</h3>
+    <dl>
+      <dt>Found</dt><dd>The hero facts (Duration / Where / Price), the About facts (Duration / Sessions / Price / Rating) and the Price card (Duration / Location / Sessions / …) all repeat the same values. The rating also appears three times (hero, About, footer banner).</dd>
+      <dt>Impact</dt><dd>Repeating identical facts makes the page feel padded and longer to scroll without adding information.</dd>
+      <dt>Fix</dt><dd>Keep the facts in the hero and in the Price card. Replace the About facts box with something the page doesn't say yet, e.g. a founders' quote, "since 20XX" or the number of paintings poured.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-3-about.jpg"><img src="shots/desk-3-about.jpg" alt="About facts box repeating hero facts" loading="lazy"></a><small>About facts repeat the hero</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#13</span><span class="sev med">Medium</span><span class="tag">Testimonial</span><span class="tag">Legibility</span></div>
+    <h3>The testimonial sits on the busiest part of the photo, and its attribution floats far away</h3>
+    <dl>
+      <dt>Found</dt><dd>On desktop the white quote crosses chairs, trays and water bottles, and the words over the light tray area lose contrast. "Carah Aiden, Google review" sits ~1100px to the right on the opposite side of the screen.</dd>
+      <dt>Impact</dt><dd>The best piece of social proof on the page is harder to read, and its source looks disconnected from it.</dd>
+      <dt>Fix</dt><dd>Add a bottom-left gradient scrim (black 0→55%) behind the quote and put the attribution directly under the quote. Optionally add the reviewer's photo (<code>review-carah.webp</code> is archived).</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-2-quote.jpg"><img src="shots/desk-2-quote.jpg" alt="Testimonial over a busy photo" loading="lazy"></a><small>Quote left, name far right</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#14</span><span class="sev med">Medium</span><span class="tag">Testimonial</span><span class="tag">Imagery</span></div>
+    <h3>The full-width studio photo is being stretched</h3>
+    <dl>
+      <dt>Found</dt><dd><code>studio-hex-wall.webp</code> is 1350px wide but displays at 1440px+ (and wider on large monitors), so it renders soft. The hero meditation photo is also visibly soft and crops the woman's head at the top.</dd>
+      <dt>Impact</dt><dd>Blurry photos make a premium experience look cheaper.</dd>
+      <dt>Fix</dt><dd>Supply a ≥2400px original of the studio wall, or keep the section within the 1320px content width. Reframe the meditation photo with <code>object-position: top</code>.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-2-quote.jpg"><img src="shots/desk-2-quote.jpg" alt="Soft full-width studio photo" loading="lazy"></a><small>Full-bleed photo at 1440px</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#15</span><span class="sev med">Medium</span><span class="tag">About</span><span class="tag">Design</span></div>
+    <h3>The Bali map tile is crude, mostly empty, and cropped on phones</h3>
+    <dl>
+      <dt>Found</dt><dd>The island is a rough polygon that doesn't read as Bali. The "Ubud" label is ~11px. On desktop ~60% of the blue tile is empty, and on phones the island's west side is cut off.</dd>
+      <dt>Impact</dt><dd>This tile is the "where is it?" answer, but it looks like a placeholder.</dd>
+      <dt>Fix</dt><dd>Use an accurate simplified Bali outline, make the label ≥14px, add "8 min walk from Ubud Palace" (or similar) and a "Get directions" link, and fit the island inside the tile at every width.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/mob-3-about.jpg"><img src="shots/mob-3-about.jpg" alt="Phone map tile cropping Bali" loading="lazy"></a><small>Phone: island cropped, tiny label</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#16</span><span class="sev med">Medium</span><span class="tag">Journey</span><span class="tag">Alignment</span></div>
+    <h3>The four journey shapes don't line up</h3>
+    <dl>
+      <dt>Found</dt><dd>The tops sit at 122 / 108 / 115 / 116px. The hexagon is visibly shorter because a hexagon clipped on a square loses 7% top and bottom. The square uses <code>inset(5%)</code>, so its right edge stops at 1365px while the column ends at 1380px.</dd>
+      <dt>Impact</dt><dd>Four step cards in a row should feel like one set, but here each looks a slightly different size.</dd>
+      <dt>Fix</dt><dd>Optically equalise the shapes (scale the hexagon to ~108%, make the square full-bleed with a small radius) and align them to a shared centre line.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-4-journey.jpg"><img src="shots/desk-4-journey.jpg" alt="Journey shapes at different sizes" loading="lazy"></a><small>Uneven sizes and tops</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#17</span><span class="sev med">Medium</span><span class="tag">Journey</span><span class="tag">Phone</span><span class="tag">Congested</span></div>
+    <h3>The journey squeezes into two narrow columns on phones</h3>
+    <dl>
+      <dt>Found</dt><dd>At 390px each step is ~170px wide. Titles break over two lines unevenly ("Intuitive soul / painting."), so the body text starts at different heights, and the 15px copy runs 6–7 lines per column.</dd>
+      <dt>Impact</dt><dd>It reads as dense and ragged, and the step order (1→2→3→4) is less obvious.</dd>
+      <dt>Fix</dt><dd>On phones, use one column with a shape on the left (~120px) and text on the right, or a horizontal snap carousel. Add step numbers.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/mob-4-journey.jpg"><img src="shots/mob-4-journey.jpg" alt="Phone journey two-column grid" loading="lazy"></a><small>Phone: ragged two-column steps</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#18</span><span class="sev med">Medium</span><span class="tag">Pour your soul</span><span class="tag">Congested</span></div>
+    <h3>The pour tool shows 27 swatches in three identical rows, and the black swatch is invisible</h3>
+    <dl>
+      <dt>Found</dt><dd>Each of Mind / Spirit / Soul repeats the same 9 colours, so there are 27 dots in a tight block. The black swatch (#161616) on the #212121 background is almost invisible. The unselected canvas buttons are low-contrast grey on near-black.</dd>
+      <dt>Impact</dt><dd>It looks busy before anyone touches it, and one option is effectively hidden.</dd>
+      <dt>Fix</dt><dd>Use one palette row and three slots (tap a slot, then a colour). Give dark swatches a 1px white/20% ring. Make the unselected canvas buttons outlined instead of filled grey.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-5-pour-section.jpg"><img src="shots/desk-5-pour-section.jpg" alt="Pour section swatch rows" loading="lazy"></a><small>Black swatch at the end of each row</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#19</span><span class="sev med">Medium</span><span class="tag">Gallery</span><span class="tag">Congested</span><span class="tag">Imagery</span></div>
+    <h3>The 30-tile honeycomb is dense, and the hexagon points crop people's heads</h3>
+    <dl>
+      <dt>Found</dt><dd>There are 30 tiles with 4px gaps, and the guest photos are 720px portraits shot at different exposures. The hexagon's top point crops foreheads (row 1, tile 5). On phones it's still 28 tiles and roughly a full screen of scrolling.</dd>
+      <dt>Impact</dt><dd>It reads as a wall of noise, and no single painting gets attention.</dd>
+      <dt>Fix</dt><dd>Show 14–18 tiles on desktop and 12 on phone, using the best-lit photos and finished artworks. Set <code>object-position: center 20%</code> on portraits, and consider a lightbox on tap.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-6-gallery.jpg"><img src="shots/desk-6-gallery.jpg" alt="Dense honeycomb" loading="lazy"></a><small>30 tiles, mixed exposure</small></div>
+</article>
+
+<article class="issue" data-sev="med">
+  <div>
+    <div class="tags"><span class="num">#20</span><span class="sev med">Medium</span><span class="tag">Buttons</span><span class="tag">Consistency</span></div>
+    <h3>Four button styles and two labels for the same action</h3>
+    <dl>
+      <dt>Found</dt><dd>The same WhatsApp booking link appears as "Book via WhatsApp" (header, price section) and "Book your experience" (hero, pour, footer). It's styled four ways: small blue, block blue with icon, white on dark, and large blue with arrow.</dd>
+      <dt>Impact</dt><dd>Visitors may wonder whether these lead to different places. A consistent primary button builds recognition.</dd>
+      <dt>Fix</dt><dd>Use one label ("Book your experience") with one style (blue, arrow), and add the WhatsApp icon wherever it opens WhatsApp.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-5-pour-section.jpg"><img src="shots/desk-5-pour-section.jpg" alt="White CTA in the pour section" loading="lazy"></a><small>The white variant in the pour section</small></div>
+</article>
+
+<!-- LOW -->
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#21</span><span class="sev low">Low</span><span class="tag">About</span><span class="tag">Typography</span></div>
+    <h3>"More than an art class" leaves "CLASS" alone on the second line</h3>
+    <dl>
+      <dt>Found</dt><dd>This happens on desktop (1440) and on phones. "The soul wall" and "Price &amp; details" fit on one line.</dd>
+      <dt>Fix</dt><dd>Add <code>text-wrap: balance</code> to <code>.h2</code>, or widen the About text column.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-3-about.jpg"><img src="shots/desk-3-about.jpg" alt="Orphan word in heading" loading="lazy"></a><small>"CLASS" on its own line</small></div>
+</article>
+
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#22</span><span class="sev low">Low</span><span class="tag">Journey</span><span class="tag">Imagery</span></div>
+    <h3>The "Immersive music" step shows a pouring photo</h3>
+    <dl>
+      <dt>Found</dt><dd>Step 3 is about music and guided observation, but its image is the founders pouring paint. Step 1, "Guided meditation", shows two people seated with their eyes open.</dd>
+      <dt>Fix</dt><dd>Use the guests-in-a-row photo (<code>studio-row</code>) for meditation and a speaker / candle / eyes-closed shot for music.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-4-journey.jpg"><img src="shots/desk-4-journey.jpg" alt="Journey step images" loading="lazy"></a><small>Steps 1 and 3</small></div>
+</article>
+
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#23</span><span class="sev low">Low</span><span class="tag">Price / FAQ</span><span class="tag">Phone</span></div>
+    <h3>The background switches from grey to white halfway through the price section on phones</h3>
+    <dl>
+      <dt>Found</dt><dd>The phone CSS gives <code>.faq</code> a white full-bleed background inside the grey <code>.info</code> section, so the section looks split in two.</dd>
+      <dt>Fix</dt><dd>Keep one surface for the whole section, or make the split deliberate with a 24px gap and rounded card.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/tab-7-info.jpg"><img src="shots/tab-7-info.jpg" alt="Grey to white background switch" loading="lazy"></a><small>Grey → white at "Questions"</small></div>
+</article>
+
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#24</span><span class="sev low">Low</span><span class="tag">FAQ</span><span class="tag">Layout shift</span></div>
+    <h3>Opening a question stretches the street photo beside it</h3>
+    <dl>
+      <dt>Found</dt><dd>The grid uses <code>align-items: stretch</code>, so the photo column grows by the height of each opened answer (~70px), and the photo re-crops each time.</dd>
+      <dt>Fix</dt><dd>Give <code>.info__photos</code> a fixed aspect ratio (e.g. 3/4) and <code>align-self: start</code>.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-faq-open.jpg"><img src="shots/desk-faq-open.jpg" alt="FAQ open with taller photo" loading="lazy"></a><small>Photo grows when the first answer opens</small></div>
+</article>
+
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#25</span><span class="sev low">Low</span><span class="tag">Navigation</span><span class="tag">Spacing</span></div>
+    <h3>Anchor links land headings flush against the sticky header</h3>
+    <dl>
+      <dt>Found</dt><dd><code>scroll-padding-top: 68px</code> equals the header height exactly, so "PRICE &amp; DETAILS" lands touching the header bar with no breathing room.</dd>
+      <dt>Fix</dt><dd>Set <code>scroll-padding-top: 96px</code>.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-faq-open.jpg"><img src="shots/desk-faq-open.jpg" alt="Heading touching the header after anchor jump" loading="lazy"></a><small>After clicking "Price"</small></div>
+</article>
+
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#26</span><span class="sev low">Low</span><span class="tag">Footer banner</span><span class="tag">Phone</span></div>
+    <h3>On phones the banner's eyebrow wraps and the colour dots merge into a blob</h3>
+    <dl>
+      <dt>Found</dt><dd>"YOUR SOUL PAINTING IS WAITING" breaks onto two lines next to the dots. The dots overlap with negative spacing, so on cream they read as one shape. The painted strokes stretch vertically because the SVG uses <code>preserveAspectRatio="none"</code> and the banner is now tall.</dd>
+      <dt>Fix</dt><dd>Hide the dots or shorten the label on phones, add 2px gaps between dots, and anchor the strokes as two fixed-ratio SVGs at the left and right edges.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/mob-8-footer.jpg"><img src="shots/mob-8-footer.jpg" alt="Phone footer banner" loading="lazy"></a><small>Phone banner</small></div>
+</article>
+
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#27</span><span class="sev low">Low</span><span class="tag">Pour your soul</span><span class="tag">Desktop</span><span class="tag">Spacing</span></div>
+    <h3>On desktop the live canvas floats with uneven margins</h3>
+    <dl>
+      <dt>Found</dt><dd>The canvas sits ~110px from the left edge and ~90px from the top, but its centre doesn't line up with the middle of the controls column, so the composition tilts to the bottom-left.</dd>
+      <dt>Fix</dt><dd>Vertically centre the stage against the controls and match its left edge to the 60px page margin.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-5-pour-section.jpg"><img src="shots/desk-5-pour-section.jpg" alt="Pour canvas placement" loading="lazy"></a><small>Desktop pour section</small></div>
+</article>
+
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#28</span><span class="sev low">Low</span><span class="tag">Footer</span><span class="tag">Typography</span></div>
+    <h3>Footer column labels are 12px</h3>
+    <dl>
+      <dt>Found</dt><dd>CONTACT / EXPERIENCE / VISIT / FOLLOW are 12px with wide letter spacing. It's legible on desktop but small on phones.</dd>
+      <dt>Fix</dt><dd>Use 13px on phones, or 12px with weight 700 and the ink colour (currently the case) plus 0.14em tracking.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-8-footer.jpg"><img src="shots/desk-8-footer.jpg" alt="Footer column labels" loading="lazy"></a><small>Footer columns</small></div>
+</article>
+
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#29</span><span class="sev low">Low</span><span class="tag">Navigation</span><span class="tag">Phone</span></div>
+    <h3>The mobile menu has no backdrop and no current-section indicator</h3>
+    <dl>
+      <dt>Found</dt><dd>The menu opens over the page with only a soft shadow, the content behind stays fully visible, and nothing marks which section you're in.</dd>
+      <dt>Fix</dt><dd>Dim the page behind the open menu (black 30%), close it on backdrop tap, and underline the active section.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/mob-menu-open.jpg"><img src="shots/mob-menu-open.jpg" alt="Open mobile menu" loading="lazy"></a><small>Open menu, phone</small></div>
+</article>
+
+<article class="issue" data-sev="low">
+  <div>
+    <div class="tags"><span class="num">#30</span><span class="sev low">Low</span><span class="tag">Journey</span><span class="tag">Typography</span></div>
+    <h3>Body text in the journey steps is small for the space it has</h3>
+    <dl>
+      <dt>Found</dt><dd>On desktop the step descriptions are 15px in 330px columns, smaller than the 17px body text everywhere else.</dd>
+      <dt>Fix</dt><dd>Use 17px body text, or 16px with a 1.6 line height.</dd>
+    </dl>
+  </div>
+  <div class="shot"><a href="shots/desk-4-journey.jpg"><img src="shots/desk-4-journey.jpg" alt="Journey body text" loading="lazy"></a><small>Step descriptions</small></div>
+</article>
+
+</main>
+
+<section class="wrap">
+  <h2>Optimisation applied</h2>
+  <p class="meta">Done in this pass so the Vercel upload stays small. Every original is kept locally in <code>assets-archive/</code>, which is excluded from deploys.</p>
+  <table>
+    <thead><tr><th>Change</th><th class="n">Before</th><th class="n">After</th></tr></thead>
+    <tbody>
+      <tr><td>Moved 18 unused images out of <code>public/</code> → <code>assets-archive/unused/</code></td><td class="n">2.6 MB</td><td class="n">0</td></tr>
+      <tr><td>Re-encoded photos: long edge ≤ 1600px, WebP q76</td><td class="n">~6.2 MB</td><td class="n">~3.6 MB</td></tr>
+      <tr><td>Canvas artworks (hex-, art-, tray-): long edge ≤ 1200px (max display ≈ 400px)</td><td class="n">5.0 MB</td><td class="n">2.0 MB</td></tr>
+      <tr><td><code>logo-round.png</code> resized to 192px (displayed at 40–96px)</td><td class="n">487 KB</td><td class="n">25 KB</td></tr>
+      <tr><td><code>app/icon.png</code> favicon resized to 192px</td><td class="n">137 KB</td><td class="n">25 KB</td></tr>
+      <tr><td><strong>Total deployed images</strong></td><td class="n"><strong>14 MB</strong></td><td class="n"><strong>5.5 MB</strong></td></tr>
+      <tr><td><code>.vercelignore</code>: excludes <code>assets-archive/</code>, <code>audit/</code>, <code>.taste-skill/</code>, <code>AGENTS.md</code></td><td class="n">—</td><td class="n">not uploaded</td></tr>
+      <tr><td><code>next.config.ts</code>: WebP only, trimmed device and image sizes, single quality, 31-day cache</td><td class="n">AVIF + WebP × 16 widths</td><td class="n">WebP × 10 widths</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="wrap">Screenshots are in <code>audit/shots/</code>. Click any screenshot to open it full size. The Next.js "N" badge in the screenshots is the dev-mode indicator and does not appear in production.</footer>
+
+<script>
+const btns = document.querySelectorAll("nav.filters button");
+btns.forEach(b => b.addEventListener("click", () => {
+  btns.forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll(".issue").forEach(i => { i.hidden = f !== "all" && i.dataset.sev !== f; });
+}));
+</script>
+</body>
+</html>

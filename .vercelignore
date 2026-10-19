@@ -1,0 +1,7 @@
+# kept locally, never uploaded to Vercel
+assets-archive/
+audit/
+.taste-skill/
+dogfood-output/
+AGENTS.md
+*.tsbuildinfo
